@@ -1,0 +1,59 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>User List</h2>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Back to Dashboard</a>
+  </div>
+
+  {% if request.user.role.name == 'admin' %}
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered">
+        <thead class="thead-dark">
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th style="width: 220px;">Assign Role To User</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.username }}</td>
+              <td>
+                <span class="badge 
+                  {% if user.role.name == 'admin' %}badge-danger
+                  {% elif user.role.name == 'editor' %}badge-warning
+                  {% else %}badge-secondary{% endif %}">
+                  {{ user.role.name|capfirst }}
+                </span>
+              </td>
+              <td>
+                <form action="{% url 'update_role_form' user.id %}" method="post" class="form-inline">
+                  {% csrf_token %}
+                  <select name="role" class="form-control form-control-sm mr-2">
+                    {% for role in roles %}
+                      <option value="{{ role.name }}" {% if user.role.name == role.name %}selected{% endif %}>
+                        {{ role.name|capfirst }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-danger">You do not have permission to view this page.</div>
+  {% endif %}
+
+</div>
+{% endblock %}

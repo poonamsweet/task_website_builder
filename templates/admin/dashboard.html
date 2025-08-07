@@ -1,0 +1,36 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-3">Welcome, {{ user.username }}!</h2>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        {% if user.role %}
+            <span class="badge 
+                {% if user.role.name == 'admin' %}badge-danger
+                {% elif user.role.name == 'editor' %}badge-warning
+                {% else %}badge-secondary{% endif %}">
+                {{ user.role.name|capfirst }}
+            </span>
+        {% endif %}
+
+        <hr>
+
+        <h4 class="mt-4">Available Features</h4>
+        <h1>{{user.role.name}}</h1>
+
+        <ul class="list-group">
+            {% if user.role and user.role.name == 'admin' %}
+                <li class="list-group-item"><a href="{% url 'admin_user_list' %}">👤 Manage Users</a></li>
+                <li class="list-group-item"><a href="{% url 'website_list' %}">🌐 Manage All Websites</a></li>
+                <li class="list-group-item"><a href="{% url 'role_list' %}">🔐 Manage Roles & Permissions</a></li>
+            {% elif user.role.name == 'editor' %}
+                <li class="list-group-item"><a href="{% url 'website_list' %}">📄 My Websites</a></li>
+                <li class="list-group-item"><a href="{% url 'website_create' %}">➕ Create Website</a></li>
+            {% elif user.role.name == 'viewer' %}
+                <li class="list-group-item"><a href="{% url 'admin_website_list' %}">🔍 Browse Websites</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

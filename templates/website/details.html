@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Detail</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Edit Website</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input name="title" id="title" type="text" value="{{ website.title }}" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="hero">Hero Text</label>
+            <input name="hero" id="hero" type="text" value="{{ website.content.hero }}" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="about">About</label>
+            <textarea name="about" id="about" class="form-control">{{ website.content.about }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="services">Services (comma separated)</label>
+            <input name="services" id="services" type="text" value="{{ website.content.services|join:', ' }}" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="image_url">Image URL</label>
+            <input name="image_url" id="image_url" type="text" value="{{ website.content.image_url }}" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="{% url 'website_list' %}" class="btn btn-secondary">Back</a>
+    </form>
+
+    <form method="post" action="?delete=true" class="mt-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete Website</button>
+    </form>
+</div>
+</body>
+</html>
